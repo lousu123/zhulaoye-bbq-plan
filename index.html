@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朱姥爷烧烤 · 全渠道运营方案</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC','Calibri',sans-serif;background:#F5F2ED;color:#2D2D2D;line-height:1.8;}
+
+/* COVER */
+.cover{
+  background:linear-gradient(135deg,#1A1A2E 0%,#16213E 40%,#0F3460 100%);
+  color:#FDF6EC;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:60px 40px;position:relative;overflow:hidden;
+}
+.cover::before{content:'🔥';position:absolute;top:-20px;left:-20px;font-size:400px;opacity:0.04;transform:rotate(-10deg);}
+.cover::after{content:'🥩';position:absolute;bottom:-60px;right:-40px;font-size:350px;opacity:0.04;transform:rotate(25deg);}
+.cover .badge{
+  background:#E94560;color:#FFF;
+  padding:8px 24px;border-radius:20px;
+  font-size:13px;font-weight:700;letter-spacing:3px;margin-bottom:30px;
+}
+.cover h1{font-size:clamp(42px,6vw,72px);font-weight:900;letter-spacing:6px;margin-bottom:12px;}
+.cover h1 span{color:#E94560;}
+.cover .subtitle{font-size:clamp(18px,2.5vw,26px);font-weight:300;opacity:0.85;margin-bottom:40px;letter-spacing:2px;}
+.cover .meta{font-size:13px;opacity:0.5;letter-spacing:2px;}
+.cover .info-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:24px;}
+.cover .info-item{background:rgba(255,255,255,0.08);border-radius:8px;padding:10px 20px;font-size:13px;}
+
+/* CONTAINER */
+.container{max-width:1020px;margin:0 auto;padding:0 24px;}
+
+/* SECTION */
+.section{padding:56px 0;border-bottom:1px solid #E8E0D8;}
+.section:last-child{border-bottom:none;}
+.section-tag{
+  display:inline-block;background:#0F3460;color:#FFF;
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  padding:4px 14px;border-radius:4px;margin-bottom:10px;
+}
+.section-tag.red{background:#E94560;}
+.section-tag.green{background:#2D6A4F;}
+.section-tag.amber{background:#E07C24;}
+.section h2{font-size:clamp(24px,3vw,34px);font-weight:700;color:#1A1A2E;margin-bottom:4px;}
+.section h2 .hl{color:#E94560;}
+.section .divider{width:60px;height:3px;background:#E94560;margin:12px 0 24px;border-radius:2px;}
+.section .divider.blue{background:#0F3460;}
+.section .divider.green{background:#2D6A4F;}
+.section .lead{font-size:15px;color:#666;margin-bottom:24px;line-height:1.9;}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:24px;}
+.card{
+  background:#FFF;border-radius:12px;padding:28px 24px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);transition:all 0.3s;
+  border-left:3px solid #E94560;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card.blue{border-left-color:#0F3460;}
+.card.green{border-left-color:#2D6A4F;}
+.card.amber{border-left-color:#E07C24;}
+.card .icon{font-size:32px;margin-bottom:10px;}
+.card h3{font-size:16px;font-weight:700;color:#1A1A2E;margin-bottom:8px;}
+.card p{font-size:14px;color:#555;line-height:1.7;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:768px){.two-col{grid-template-columns:1fr;}}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin-bottom:24px;}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#FFF;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.05);}
+th{padding:14px 16px;text-align:left;font-weight:700;color:#FFF;background:#0F3460;font-size:13px;}
+th.red-bg{background:#E94560;}
+th.green-bg{background:#2D6A4F;}
+td{padding:12px 16px;border-bottom:1px solid #F0EDE8;color:#444;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#FAF8F6;}
+td .tag{
+  display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:500;
+}
+.tag.green{background:#E8F5E9;color:#2D6A4F;}
+.tag.red{background:#FFE8E8;color:#C62828;}
+.tag.blue{background:#E3F2FD;color:#0F3460;}
+.tag.amber{background:#FFF3E0;color:#E07C24;}
+
+/* HIGHLIGHT BOX */
+.highlight{
+  background:linear-gradient(135deg,#FFF8F0,#FFFEF9);
+  border-left:4px solid #E94560;
+  border-radius:0 10px 10px 0;
+  padding:20px 24px;margin-bottom:24px;font-size:14px;color:#333;
+}
+.highlight.blue{border-left-color:#0F3460;background:linear-gradient(135deg,#F0F6FF,#F8FBFF);}
+.highlight.green{border-left-color:#2D6A4F;background:linear-gradient(135deg,#F0FFF4,#F8FFF9);}
+
+/* LIST */
+.plan-list{list-style:none;padding:0;margin-bottom:20px;}
+.plan-list li{padding:10px 0 10px 28px;position:relative;font-size:14px;color:#444;border-bottom:1px solid #F0EDE8;}
+.plan-list li:last-child{border-bottom:none;}
+.plan-list li::before{content:'✅';position:absolute;left:0;top:10px;font-size:14px;}
+.plan-list li.warn::before{content:'⚠️';}
+.plan-list li.star::before{content:'⭐';}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:32px;margin-bottom:24px;}
+.timeline::before{content:'';position:absolute;left:10px;top:4px;bottom:4px;width:2px;background:#E0D8D0;}
+.timeline-item{position:relative;padding:0 0 20px 20px;}
+.timeline-item::before{content:'';position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:#E94560;border:2px solid #FFF;box-shadow:0 0 0 2px #E94560;}
+.timeline-item.green::before{background:#2D6A4F;box-shadow:0 0 0 2px #2D6A4F;}
+.timeline-item.amber::before{background:#E07C24;box-shadow:0 0 0 2px #E07C24;}
+.timeline-item.blue::before{background:#0F3460;box-shadow:0 0 0 2px #0F3460;}
+.timeline-item h4{font-size:15px;font-weight:700;color:#1A1A2E;margin-bottom:4px;}
+.timeline-item p{font-size:13px;color:#666;line-height:1.6;}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 20px;color:#888;font-size:13px;letter-spacing:1px;}
+
+/* STEP */
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#E94560;color:#FFF;font-size:14px;font-weight:700;margin-right:8px;flex-shrink:0;}
+
+/* PRICE TAG */
+.price-tag{display:inline-block;background:#E8F5E9;color:#2D6A4F;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:600;}
+.price-tag.blue{background:#E3F2FD;color:#0F3460;}
+.price-tag.amber{background:#FFF3E0;color:#E07C24;}
+.price-tag.red{background:#FFE8E8;color:#C62828;}
+
+/* BUDGET BAR */
+.budget-bar{display:flex;height:28px;border-radius:14px;overflow:hidden;margin:12px 0 16px;}
+.budget-bar .seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#FFF;}
+.budget-bar .seg.s1{background:#2D6A4F;flex:1.5;}
+.budget-bar .seg.s2{background:#0F3460;flex:2.5;}
+.budget-bar .seg.s3{background:#E94560;flex:3;}
+.budget-bar .seg.s4{background:#E07C24;flex:1;}
+.budget-bar .seg.s5{background:#6A1B9A;flex:2;}
+
+/* RATIO */
+.ratio-box{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;}
+.ratio-item{flex:1;min-width:120px;background:#FFF;border-radius:8px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.05);}
+.ratio-item .num{font-size:28px;font-weight:900;color:#E94560;}
+.ratio-item .label{font-size:11px;color:#888;margin-top:4px;}
+.ratio-item.green .num{color:#2D6A4F;}
+.ratio-item.blue .num{color:#0F3460;}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="badge">🔥 全渠道起店运营方案</div>
+  <h1>朱姥爷<span>烧烤</span></h1>
+  <div class="subtitle">生态城 · 汇金广场 · 融合烤肉</div>
+  <div class="info-row">
+    <div class="info-item">📍 汇金广场1#-228,229号</div>
+    <div class="info-item">🏪 接手炭火江湖·全新品牌起盘</div>
+    <div class="info-item">💰 经济实惠型方案</div>
+  </div>
+  <div style="margin-top:36px;font-size:12px;opacity:0.4;">2026年6月 · 美团智能版收银系统专属方案</div>
+</div>
+
+<div class="container">
+
+<!-- ============ 项目背景 ============ -->
+<div class="section">
+  <span class="section-tag">01 · 项目诊断</span>
+  <h2>接手转让店<span class="hl"> 怎么起？</span></h2>
+  <div class="divider"></div>
+  <p class="lead">朱姥爷烧烤接手了原"炭火江湖烧烤铜锅涮肉"的铺位（汇金广场1-228-232号），新注册品牌于2026年5月22日。原店在大众点评有103条网友推荐菜但未形成星级，说明有一定客群基础但运营没做透。同一商场还有九巷串串（姐之前跟进的另一个项目），可考虑联动。</p>
+
+  <div class="highlight">
+    <strong>💡 核心判断：</strong>这不是从0到1，而是从<strong>0.3到1</strong>。老店留下设备、部分客群认知、铺位优势，但没有线上资产（无星级/无评分）。<strong>优势是省了装修和设备钱，挑战是汇金广场本身非强势商业体，需要主动引流。</strong>
+  </div>
+
+  <div class="two-col">
+    <div class="card blue">
+      <div class="icon">✅</div>
+      <h3>接手转让店的优势</h3>
+      <p>• 厨房设备现成，省去装修投入<br>• 原店有部分周边客群认知<br>• 汇金广场有停车位，开车方便<br>• 同一商场可借九巷串串人气</p>
+    </div>
+    <div class="card amber">
+      <div class="icon">⚠️</div>
+      <h3>需要攻克的难点</h3>
+      <p>• 原店没做起来（说明老路行不通）<br>• 汇金广场非核心商圈，自然客流有限<br>• 生态城烤肉竞争激烈（本味4.7★、局儿4.7★）<br>• 新品牌从0起盘，无名气积累</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 核心策略 ============ -->
+<div class="section">
+  <span class="section-tag red">02 · 核心策略</span>
+  <h2>「三低一起」<span class="hl"> 经济实惠打法</span></h2>
+  <div class="divider"></div>
+  <p class="lead">预算有限，不搞大场面。核心逻辑：<strong>低门槛引流 → 低成本传播 → 高复购锁客 → 把店盘活</strong></p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>定位 · 社区烟火烤肉</h3>
+      <p>不做高端融合烤肉，主打"朱姥爷的烟火气"——炭火现烤、价格亲民、份量实在。目标客群：青溪花苑周边居民、生态城家庭客、下班小聚的年轻人。</p>
+    </div>
+    <div class="card blue">
+      <div class="icon">📱</div>
+      <h3>引流 · 美团点评起盘</h3>
+      <p>把有限的预算集中在美团/大众点评上。开业团购套餐+推广通精准投放周边3公里。不搞传单、不搞大屏广告，每一分钱都花在能直接带来订单的地方。</p>
+    </div>
+    <div class="card green">
+      <div class="icon">🔄</div>
+      <h3>锁客 · 智能收银复购闭环</h3>
+      <p>用美团智能版收银系统做会员储值+消费返券+社群运营。让第一次来的顾客有理由来第二次，第二次来的顾客变成常客。</p>
+    </div>
+    <div class="card amber">
+      <div class="icon">📢</div>
+      <h3>传播 · 抖音同城+口碑</h3>
+      <p>不花钱请达人，老板自己拍短视频——炭火滋滋冒油的实拍、大块肉的视觉冲击、热闹的店内氛围。发抖音定位门店，同城流量免费拿。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 产品策略 ============ -->
+<div class="section">
+  <span class="section-tag green">03 · 产品策略</span>
+  <h2>融合烤肉怎么<span class="hl"> 接地气？</span></h2>
+  <div class="divider green"></div>
+  <p class="lead">原店做"烧烤+铜锅涮肉"双品类，结果两样都没做透。朱姥爷要吸取教训，<strong>聚焦融合烤肉一个赛道，用"精而美"替代"大而全"。</strong></p>
+
+  <div class="highlight green">
+    <strong>🌶️ 产品矩阵建议（经济实惠版）：</strong><br>
+    <strong>引流款（¥9.9-19.9）：</strong> 特色小烤肉串 丨 秘制鸡脆骨 丨 烤面包片（成本低、视觉好、拍照出片）<br>
+    <strong>利润款（¥28-58）：</strong> 厚切五花肉 丨 黑椒牛肋条 丨 秘制梅花肉（烤肉核心品类，毛利高）<br>
+    <strong>招牌款（¥68-88）：</strong> 朱姥爷秘制大片肉 丨 烤羊排（建立口碑、形成记忆点）<br>
+    <strong>搭配款（¥8-18）：</strong> 生菜包肉套餐 丨 捞汁小海鲜 丨 精酿啤酒（提升客单价）
+  </div>
+
+  <table>
+    <tr><th class="green-bg" style="width:30%;">品类</th><th class="green-bg" style="width:35%;">建议菜品</th><th class="green-bg" style="width:15%;">建议定价</th><th class="green-bg" style="width:20%;">策略定位</th></tr>
+    <tr><td><strong>猪牛羊烤串</strong></td><td>羊肉串、牛肋条、厚切五花、秘制梅花肉</td><td>¥3-8/串</td><td><span class="tag green">利润核心</span></td></tr>
+    <tr><td><strong>特色大肉</strong></td><td>朱姥爷秘制大片肉、烤羊排</td><td>¥68-88</td><td><span class="tag red">招牌记忆点</span></td></tr>
+    <tr><td><strong>小吃凉菜</strong></td><td>拍黄瓜、花毛一体、捞汁花蛤、皮蛋豆腐</td><td>¥8-18</td><td><span class="tag blue">提升客单</span></td></tr>
+    <tr><td><strong>主食</strong></td><td>烤面包片、炒方便面、冷面</td><td>¥10-18</td><td><span class="tag amber">填饱肚子</span></td></tr>
+    <tr><td><strong>酒水</strong></td><td>精酿扎啤、工业啤酒、自制饮品</td><td>¥8-28</td><td><span class="tag green">高毛利</span></td></tr>
+    <tr><td><strong>套餐（重点）</strong></td><td>2人尝鲜套餐（原价¥138→开业¥88）<br>4人聚餐套餐（原价¥268→开业¥188）</td><td>¥88-188</td><td><span class="tag red">引流核心</span></td></tr>
+  </table>
+
+  <div class="highlight" style="margin-top:16px;">
+    <strong>⚠️ 特别提醒：</strong>原店炭火江湖有103条推荐菜里有"铜锅涮肉"的影子。建议新店<strong>暂时搁置铜锅涮肉</strong>，专注把烤肉做精。等稳定后再考虑增加涮肉作为冬季补充。
+  </div>
+</div>
+
+<!-- ============ 开业节奏 ============ -->
+<div class="section">
+  <span class="section-tag red">04 · 开业起店节奏</span>
+  <h2>三周起盘<span class="hl"> 步步为营</span></h2>
+  <div class="divider"></div>
+  <p class="lead">不搞隆重开业仪式，用三周时间分三步走，每一步都有明确目标和成本控制。</p>
+
+  <div class="ratio-box">
+    <div class="ratio-item green">
+      <div class="num">第1周</div>
+      <div class="label">试营业·内测</div>
+    </div>
+    <div class="ratio-item blue">
+      <div class="num">第2周</div>
+      <div class="label">正式开业·引爆</div>
+    </div>
+    <div class="ratio-item amber">
+      <div class="num">第3周+</div>
+      <div class="label">常态化·复购</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item green">
+      <h4>📅 第1周 · 试营业（内测期）</h4>
+      <p>
+        <strong>目标：</strong>磨合出品、跑通流程、攒首批真实评价<br>
+        <strong>动作：</strong><br>
+        • 邀请亲友/朋友免费试吃，每人发圈打卡（真实评价积累）<br>
+        • 转发朋友⭕集18赞，送招牌烤肉串5串（社交裂变测试）<br>
+        • 在大众点评上架1-2个低价套餐，收集真实评价<br>
+        • 同步注册抖音号，每天发1条烤肉的实拍视频（炭火滋滋冒油）<br>
+        • 用美团智能收银系统测试点餐→出餐→结账全流程<br>
+        <strong>成本：</strong>食材成本约¥500-800（亲友试吃+送串测试）
+      </p>
+    </div>
+    <div class="timeline-item amber">
+      <h4>📅 第2周 · 正式开业（引爆期）</h4>
+      <p>
+        <strong>目标：</strong>集中引流、积累首批50条评价、冲到3.5★以上<br>
+        <strong>动作：</strong><br>
+        • <strong>开业霸王餐：</strong>进店消费后抽奖，奖品是"下次消费免单"或"半价套餐"——目的是把人拉回来第二次！<br>
+        • <strong>打卡到店活动：</strong>到店打卡（收藏+写评价），送精酿啤酒一扎或特色小吃一份（合规！只能说"收藏打卡"，不能写"好评返现"）<br>
+        • 美团/大众点评<strong>推广通</strong>上线，投放范围：门店周边3公里，日预算¥30-50<br>
+        • 抖音发开业短视频，投<strong>抖加同城</strong>（¥100/条，投2-3条，定位门店）<br>
+        • 在汇金广场门口放一个显眼的门头指引（成本低但有效）<br>
+        <strong>成本：</strong>推广通¥300-500 + 抖加¥200-300 + 霸王餐食材¥500 ≈ <strong>¥1,000-1,300</strong>
+      </p>
+    </div>
+    <div class="timeline-item blue">
+      <h4>📅 第3周+ · 常态化运营（复购期）</h4>
+      <p>
+        <strong>目标：</strong>稳定日均15-20桌、建立复购机制、冲刺4.0★<br>
+        <strong>动作：</strong><br>
+        • 用美团智能收银系统的<strong>会员储值功能</strong>：充200送20、充500送80（小额起步，降低心理门槛）<br>
+        • 消费后自动发优惠券：满100减10元，7天内有效（促复购）<br>
+        • 建立微信群："朱姥爷的街坊邻居群"，每满50人发一次红包/抽奖<br>
+        • 每周三设为"会员日"：会员专享8折/特价菜<br>
+        • 美团套餐保持上架，持续积累评价<br>
+        <strong>成本：</strong>会员储值让利约10-15% + 社群红包¥50/周 ≈ <strong>¥200-300/月</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 线上宣传 ============ -->
+<div class="section">
+  <span class="section-tag blue">05 · 线上宣传矩阵</span>
+  <h2>三个平台<span class="hl"> 花小钱办大事</span></h2>
+  <div class="divider blue"></div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="icon">🟢</div>
+      <h3>大众点评 · 核心阵地</h3>
+      <p>
+        <strong>上架内容：</strong><br>
+        • 2人尝鲜套餐 ¥88（原价¥138，招牌烤肉拼盘+主食+饮品）<br>
+        • 4人聚餐套餐 ¥188（原价¥268，烤肉拼盘+小吃+精酿）<br>
+        • 50元抵100元代金券（限量100份，仅开业期）<br><br>
+        <strong>评价策略：</strong><br>
+        • 每桌主动引导收藏打卡（合规话术见后）<br>
+        • 试营业期间聚焦攒前20条真实评价<br>
+        • 首月目标：50条评价 → 3.5-4.0★
+      </p>
+    </div>
+    <div class="card blue">
+      <div class="icon">🎵</div>
+      <h3>抖音 · 免费流量池</h3>
+      <p>
+        <strong>内容方向：</strong><br>
+        • 炭火烤肉的特写：肥牛在烤盘上滋滋冒油、蘸料翻滚<br>
+        • 大份量的视觉冲击：厚切五花肉、大块秘制肉<br>
+        • 店内热闹氛围：晚高峰时段的烟火气<br><br>
+        <strong>运营要点：</strong><br>
+        • 每天1条短视频，发完定位门店<br>
+        • 开业期投2-3条抖加（¥100/条），定向生态城3公里<br>
+        • 鼓励顾客发抖音@门店，送小菜一份
+      </p>
+    </div>
+    <div class="card green">
+      <div class="icon">💬</div>
+      <h3>微信私域 · 复购发动机</h3>
+      <p>
+        <strong>社群运营：</strong><br>
+        • 建立"朱姥爷街坊群"，桌牌/菜单印群二维码<br>
+        • 满50人发群红包（¥10-20），满100人抽奖免单<br>
+        • 每周三会员日提前群内预告<br><br>
+        <strong>朋友圈运营：</strong><br>
+        • 老板/店长每天发1-2条日常（不要只发广告）<br>
+        • 食材到货、炭火准备、顾客热闹场面<br>
+        • 偶尔发"后厨实拍"建立信任
+      </p>
+    </div>
+    <div class="card amber">
+      <div class="icon">🛵</div>
+      <h3>美团外卖 · 补充渠道</h3>
+      <p>
+        <strong>上线美团外卖：</strong><br>
+        • 原店炭火江湖已有外卖资质（可沿用）<br>
+        • 上架烤肉套餐外卖版（¥68-128）<br>
+        • 包装+餐具要有"朱姥爷烧烤"品牌露出<br><br>
+        <strong>注意：</strong>外卖烤肉的体验不如堂食，建议以外卖便当/烤肉拼盘为主，不要强推炭火自烤类。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 智能收银闭环 ============ -->
+<div class="section">
+  <span class="section-tag green">06 · 美团智能收银系统</span>
+  <h2>用收银系统<span class="hl"> 做复购闭环</span></h2>
+  <div class="divider green"></div>
+  <p class="lead">智能收银不只是收钱，更是<strong>锁客+复购+数据分析</strong>的核心工具。以下功能必须用起来：</p>
+
+  <table>
+    <tr><th class="green-bg" style="width:25%;">功能模块</th><th class="green-bg" style="width:45%;">怎么用</th><th class="green-bg" style="width:30%;">预期效果</th></tr>
+    <tr>
+      <td><strong>🍖 扫码点餐</strong></td>
+      <td>每桌二维码扫码点餐，自动下单到厨房，减少服务员点单环节</td>
+      <td>节省1个人工（月省¥3,000-4,000）</td>
+    </tr>
+    <tr>
+      <td><strong>💳 会员储值</strong></td>
+      <td>开业期推小额储值：<br>充200送20 / 充500送80 / 充1000送200</td>
+      <td>锁住首批忠诚顾客，提前回笼资金</td>
+    </tr>
+    <tr>
+      <td><strong>🎫 消费返券</strong></td>
+      <td>消费满100自动发10元券，7天内有效；满200发25元券</td>
+      <td>提高复购率，让顾客有理由再来</td>
+    </tr>
+    <tr>
+      <td><strong>📊 经营报表</strong></td>
+      <td>每天看：营收、客单价、桌均消费、翻台率、热销菜品排行</td>
+      <td>用数据指导备货和调整菜单</td>
+    </tr>
+    <tr>
+      <td><strong>🎂 会员标签</strong></td>
+      <td>记录顾客偏好：爱吃辣的/带小孩来的/喝酒的，做精准推送</td>
+      <td>提升会员复购率20%+</td>
+    </tr>
+    <tr>
+      <td><strong>🏆 积分体系</strong></td>
+      <td>消费1元积1分，500分换招牌菜/1000分换套餐</td>
+      <td>长期锁客，增加沉默成本</td>
+    </tr>
+  </table>
+
+  <div class="highlight green">
+    <strong>🎯 智能收银的核心价值：</strong>让每一个来吃过饭的人，都变成系统里的"可触达顾客"。扫码即会员、消费即积分、离店即发券——<strong>不靠记忆力，靠系统做复购</strong>。
+  </div>
+</div>
+
+<!-- ============ 线下引流 ============ -->
+<div class="section">
+  <span class="section-tag amber">07 · 线下引流</span>
+  <h2>汇金广场<span class="hl"> 怎么把人拉进来？</span></h2>
+  <div class="divider"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>门头就是广告位</h3>
+      <p>
+        • 门口放一个醒目的灯箱/易拉宝："朱姥爷烧烤·新店开业 · 2人烤肉套餐¥88"<br>
+        • 傍晚在门口架一个炭火烤炉现烤，香味就是最好的广告<br>
+        • 汇金广场入口处放引导地贴/指示牌
+      </p>
+    </div>
+    <div class="card blue">
+      <div class="icon">🏘️</div>
+      <h3>周边社区渗透</h3>
+      <p>
+        • 青溪花苑（1585户）是最核心的目标社区，距店约300米<br>
+        • 在小区电梯/公告栏贴海报（成本低，目标精准）<br>
+        • 和小区物业合作：业主群发个红包+介绍新店，送业主专属折扣<br>
+        • 众美青城（1778户）、美锦园等周边小区同步覆盖
+      </p>
+    </div>
+    <div class="card green">
+      <div class="icon">🤝</div>
+      <h3>九巷串串联动</h3>
+      <p>
+        • 同一个汇金广场，和九巷串串做异业合作<br>
+        • 在对方店里放朱姥爷的优惠券/菜单，互相导流<br>
+        • 一起做"汇金美食地图"——增强商业体整体吸引力
+      </p>
+    </div>
+    <div class="card amber">
+      <div class="icon">🚗</div>
+      <h3>停车引流</h3>
+      <p>
+        • 汇金广场有停车位，这个优势要在线上突出<br>
+        • 大众点评/抖音文案强调："生态城开车来吃，停车方便"<br>
+        • 消费满100元送停车券/报销停车费
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 预算 ============ -->
+<div class="section">
+  <span class="section-tag red">08 · 预算规划</span>
+  <h2>经济实惠版<span class="hl"> ¥3,000起盘</span></h2>
+  <div class="divider"></div>
+  <p class="lead">总预算控制在<strong>¥3,000-5,000</strong>，不花冤枉钱，每笔钱都能看到效果。</p>
+
+  <div class="budget-bar">
+    <div class="seg s1" title="美团推广通">推广通 15%</div>
+    <div class="seg s2" title="团购套餐让利">团购让利 25%</div>
+    <div class="seg s3" title="抖加投放">抖加投放 30%</div>
+    <div class="seg s4" title="物料制作">物料 10%</div>
+    <div class="seg s5" title="试营业成本">试营业 20%</div>
+  </div>
+
+  <table>
+    <tr><th class="red-bg" style="width:25%;">项目</th><th class="red-bg" style="width:15%;">预算</th><th class="red-bg" style="width:60%;">说明</th></tr>
+    <tr><td>📱 美团推广通</td><td><strong>¥500</strong></td><td>开业第2周开始投，日预算¥30-50，定向生态城3公里，只投晚餐时段（17:00-22:00）</td></tr>
+    <tr><td>🎵 抖音抖加</td><td><strong>¥500</strong></td><td>投3-5条优质视频，每条¥100-150，定向生态城+塘沽</td></tr>
+    <tr><td>🍖 团购套餐让利</td><td><strong>¥1,000</strong></td><td>开业套餐本身就是让利引流成本，按首月预估50-80单计算</td></tr>
+    <tr><td>🎨 物料制作</td><td><strong>¥300</strong></td><td>门头灯箱贴纸、菜单打印、桌牌二维码、小区海报</td></tr>
+    <tr><td>🍲 试营业成本</td><td><strong>¥700</strong></td><td>亲友试吃食材+开业霸王餐食材成本</td></tr>
+    <tr><td>🎁 社群红包/奖品</td><td><strong>¥200</strong></td><td>微信群红包+抽奖奖品</td></tr>
+    <tr><td>💪 <strong>合计</strong></td><td><strong>¥3,200</strong></td><td>如果效果好的话第二个月追加推广通预算</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>💰 省钱诀窍：</strong><br>
+    • 门头自己找打印店做贴纸，不要找广告公司做整套<br>
+    • 抖音内容老板自己拍，别花钱请摄影师<br>
+    • 试营业亲友试吃用成本价备货，别铺张<br>
+    • 小区海报自己贴，别花钱请人发传单（传单现在基本无效）
+  </div>
+</div>
+
+<!-- ============ KPI ============ -->
+<div class="section">
+  <span class="section-tag blue">09 · 目标与KPI</span>
+  <h2>跳一跳够得着的<span class="hl"> 小目标</span></h2>
+  <div class="divider blue"></div>
+  <p class="lead">新店不要一开始就想着赚大钱，先算清楚<strong>生存账</strong>。</p>
+
+  <div class="ratio-box">
+    <div class="ratio-item">
+      <div class="num">¥800</div>
+      <div class="label">保本日营收</div>
+    </div>
+    <div class="ratio-item green">
+      <div class="num">15-20</div>
+      <div class="label">日均桌数</div>
+    </div>
+    <div class="ratio-item blue">
+      <div class="num">¥80</div>
+      <div class="label">目标客单价</div>
+    </div>
+    <div class="ratio-item amber">
+      <div class="num">50条</div>
+      <div class="label">首月评价目标</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th style="width:20%;">周期</th><th style="width:25%;">线上目标</th><th style="width:25%;">营收目标</th><th style="width:30%;">运营目标</th></tr>
+    <tr>
+      <td><span class="tag green">第1周</span></td>
+      <td>上架2个团购套餐</td>
+      <td>¥500-1,000/天</td>
+      <td>攒10条真实评价</td>
+    </tr>
+    <tr>
+      <td><span class="tag amber">第2周</span></td>
+      <td>推广通上线 + 3条抖音</td>
+      <td>¥1,000-1,500/天</td>
+      <td>攒30条评价 → 3.5★</td>
+    </tr>
+    <tr>
+      <td><span class="tag blue">第1个月</span></td>
+      <td>50条评价 + 社群100人</td>
+      <td>¥1,500-2,000/天</td>
+      <td>会员储值30人 + 4.0★</td>
+    </tr>
+    <tr>
+      <td><span class="tag green">第2个月</span></td>
+      <td>稳定4.0★ + 日曝光5万+</td>
+      <td>¥1,500-2,500/天</td>
+      <td>储值会员100人 + 日均20桌</td>
+    </tr>
+  </table>
+
+  <div class="highlight blue" style="margin-top:16px;">
+    <strong>📊 算账逻辑：</strong><br>
+    8-10张桌子 × 翻台2次 = 日均16-20桌<br>
+    日均16桌 × 客单价¥80 = 日营收¥1,280<br>
+    月营收¥38,400 — 扣除食材成本（约40%）+人工（约25%）+水电房租（约20%）≈ <strong>月净利约¥5,000-8,000</strong><br>
+    做到这一步，就算活下来了。第二个月再想办法提升。
+  </div>
+</div>
+
+<!-- ============ 合规 ============ -->
+<div class="section">
+  <span class="section-tag red">10 · 合规红线</span>
+  <h2>这些<span class="hl"> 绝对不能碰</span></h2>
+  <div class="divider"></div>
+
+  <ul class="plan-list">
+    <li class="warn"><strong>禁止</strong>"好评返现"——美团严查，轻则警告重则下架关店</li>
+    <li>只能用"<strong>收藏打卡</strong>"、"<strong>打卡到店</strong>"引导顾客给好评</li>
+    <li class="warn"><strong>禁止</strong>刷单、虚假交易、买评价</li>
+    <li>团购套餐必须与店内实际出品一致，不得"图片仅供参考"</li>
+    <li class="warn"><strong>禁止</strong>在抖音/大众点评做虚假夸大宣传（如"滨海第一烤肉"等）</li>
+    <li>食品经营许可证、营业执照必须悬挂在店内显眼位置</li>
+    <li>炭火烧烤注意排烟合规，避免周边居民投诉油烟问题</li>
+  </ul>
+</div>
+
+<!-- ============ 竞品速览 ============ -->
+<div class="section">
+  <span class="section-tag amber">11 · 竞品速览</span>
+  <h2>知己知彼<span class="hl"> 别硬刚</span></h2>
+  <div class="divider"></div>
+
+  <table>
+    <tr><th>竞品</th><th>评分</th><th>人均</th><th>位置</th><th>朱姥爷的应对</th></tr>
+    <tr>
+      <td><strong>本味烤肉</strong></td><td><span class="tag green">4.7★</span></td><td>¥94</td><td>维也纳酒店旁</td>
+      <td><strong>不做正面竞争</strong>——本味做中高端，朱姥爷走亲民路线，客群错位</td>
+    </tr>
+    <tr>
+      <td><strong>局儿·烧烤火锅(爱琴海店)</strong></td><td><span class="tag green">4.7★</span></td><td>¥81</td><td>爱琴海购物公园</td>
+      <td><strong>用距离优势</strong>——局儿在爱琴海，朱姥爷在汇金广场，有地域差异</td>
+    </tr>
+    <tr>
+      <td><strong>那年江湖(万达店)</strong></td><td><span class="tag amber">4.2★</span></td><td>¥69</td><td>生态城万达</td>
+      <td><strong>最直接竞品</strong>——相近价位，但那年江湖是万达店，租金成本更高</td>
+    </tr>
+    <tr>
+      <td><strong>酒瘾串吧(生态城旗舰店)</strong></td><td>品牌连锁</td><td>-</td><td>美逸广场</td>
+      <td><strong>差异化竞争</strong>——酒瘾走网红路线，朱姥爷走社区烟火气路线</td>
+    </tr>
+    <tr>
+      <td><strong>九巷串串(同商场)</strong></td><td>筹备中</td><td>-</td><td>汇金广场1层</td>
+      <td><strong>联动而非竞争</strong>——串串和烤肉品类不同，可互导客流</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ============ 14天行动计划 ============ -->
+<div class="section">
+  <span class="section-tag green">12 · 14天执行清单</span>
+  <h2>照着做<span class="hl"> 不迷茫</span></h2>
+  <div class="divider green"></div>
+
+  <div class="two-col">
+    <div class="card blue">
+      <h3>📋 开业前（第1天-第7天）</h3>
+      <p>
+        ☑ 注册美团/大众点评店铺（朱姥爷烧烤新店）<br>
+        ☑ 拍摄菜品照片（至少10张，炭火特写+环境+大合照）<br>
+        ☑ 设计并上架2个团购套餐（2人¥88 / 4人¥188）<br>
+        ☑ 安装调试美团智能版收银系统<br>
+        ☑ 打印菜单、桌牌二维码（扫码点餐+加群二维码）<br>
+        ☑ 设计门头指引（汇金广场入口+店门口）<br>
+        ☑ 注册抖音号，发第一条视频（炭火烧红的特写）<br>
+        ☑ 联系1-2个周边小区物业谈海报投放
+      </p>
+    </div>
+    <div class="card green">
+      <h3>📋 开业第一周（第8天-第14天）</h3>
+      <p>
+        ☑ 开启美团推广通（日预算¥30，只投晚餐时段）<br>
+        ☑ 抖音投2条抖加（每条¥100，定向生态城3公里）<br>
+        ☑ 执行"打卡到店送精酿"活动（引导收藏打卡）<br>
+        ☑ 每桌引导扫码点餐+会员注册<br>
+        ☑ 建立微信群，菜单/收银台放群二维码<br>
+        ☑ 每天发1条抖音+1条朋友圈（后厨实拍/顾客热闹场面）<br>
+        ☑ 每晚看智能收银报表，分析热销菜品和客单价
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 总结 ============ -->
+<div class="section">
+  <span class="section-tag red">13 · 一句话总结</span>
+  <h2>「低价起盘 · 系统锁客 · <span class="hl">烟火气出圈」</span></h2>
+  <div class="divider"></div>
+
+  <div class="highlight">
+    <p style="font-size:16px;line-height:2;">
+      <strong>1️⃣ 省钱起盘：</strong>不搞大场面，¥3,000预算全部花在能直接带来订单的地方<br>
+      <strong>2️⃣ 线上引流：</strong>美团团购引流+抖音同城免费流量+推广通精准投放<br>
+      <strong>3️⃣ 系统锁客：</strong>智能收银做会员储值+消费返券+社群运营，让每个顾客都变成回头客<br>
+      <strong>4️⃣ 品质立店：</strong>炭火现烤、份量实在，让顾客因为味道愿意再来<br>
+      <strong>5️⃣ 合规经营：</strong>不碰红线，用"收藏打卡"替代"好评返现"
+    </p>
+  </div>
+
+  <p style="text-align:center;font-size:15px;color:#888;margin-top:20px;">
+    🚀 新店起盘不容易，控制成本、聚焦核心、用系统做复购 —— 稳扎稳打，一定能做起来！
+  </p>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  朱姥爷烧烤 · 全渠道运营方案 · 2026年6月<br>
+  结合美团智能版收银系统 · 经济实惠起盘版
+</div>
+
+</body>
+</html>
